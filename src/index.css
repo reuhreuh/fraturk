@@ -5,3 +5,20 @@
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* Sur les écrans tactiles, :hover reste "collé" après un tap :
+   on neutralise le survol pour que le bouton ne reste pas bleu. */
+@media (hover: none) {
+  .btn-outline-primary:hover {
+    background-color: transparent;
+    color: var(--bs-primary);
+    border-color: var(--bs-primary);
+  }
+}
+
+/* Le focus ou l'état actif ne doivent pas laisser le bouton en bleu plein. */
+.btn-outline-primary:focus-visible,
+.btn-outline-primary:active {
+  background-color: transparent !important;
+  color: var(--bs-primary) !important;
+}

@@ -16,6 +16,7 @@ export function useQuiz(generateQuestion, setScore) {
   }, []);
 
   const handleAnswer = (answer, event) => {
+    event?.currentTarget?.blur();
     setClicked(answer);
     if (answer === question.correct) {
       setFeedback('correct');
