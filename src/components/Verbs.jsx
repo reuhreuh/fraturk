@@ -14,7 +14,7 @@ function Verbs({ score, setScore }) {
       <div className="d-flex justify-content-center flex-wrap gap-3">
         {question.options.map((opt, i) => (
           <button
-            key={i}
+            key={`${question.text}-${i}`}
             onMouseDown={(e) => e.preventDefault()}
             onClick={(e) => handleAnswer(opt, e)}
             className={`btn btn-lg ${
