@@ -2,8 +2,6 @@
 
 Guide pour Claude (et tout contributeur) travaillant sur **FraTurk**, une petite appli web de quiz pour apprendre le turc et le français.
 
-> Les lignes marquées `TODO(reuhreuh)` sont à compléter ou à valider.
-
 ## Le projet en bref
 
 - Quiz de traduction FR ↔ TR par catégorie : verbes, adverbes, adjectifs, noms.
@@ -13,7 +11,7 @@ Guide pour Claude (et tout contributeur) travaillant sur **FraTurk**, une petite
 - Interface entièrement en français.
 - Dépôt : https://github.com/reuhreuh/fraturk
 - Production : https://rr-world.net/fraturk
-- Public visé : TODO(reuhreuh) (ex. francophones apprenant le turc, turcophones apprenant le français, les deux ?)
+- Public visé : francophones apprenant le turc et turcophones apprenant le français. Mais les menus sont en français.
 
 ## Stack
 
@@ -21,8 +19,8 @@ Guide pour Claude (et tout contributeur) travaillant sur **FraTurk**, une petite
 - Vite 5 avec `@vitejs/plugin-react`, `base: "/fraturk"` dans `vite.config.js`
 - Bootstrap 5.3 (CSS + bundle JS importés dans `src/main.jsx`). Pas de react-bootstrap : on écrit les classes Bootstrap directement dans le JSX.
 - Pas de routeur, pas de gestion d'état globale, pas de backend : tout est statique, les données sont des JSON importés au build.
-- Pas de tests, pas de linter, pas de formatter configurés pour l'instant. TODO(reuhreuh) : en ajouter ? (ex. Vitest + ESLint + Prettier)
-- Version de Node utilisée : TODO(reuhreuh)
+- Pas de tests, pas de linter, pas de formatter configurés pour l'instant (ex. Vitest + ESLint + Prettier). Pas prévu pour l'instant
+- Version de Node utilisée : v22.17.0
 
 ## Commandes
 
@@ -118,8 +116,8 @@ Conventions :
 
 - Trier par ordre alphabétique du français (demandé dans le README). Attention, `noms_fr_tr.json` commence par quelques entrées hors ordre (ami, avion, avocat, bus…).
 - Adjectifs : forme masculine / féminine séparées par ` / ` (`"agité / agitée"`).
-- Plusieurs sens possibles : TODO(reuhreuh) (préciser la convention : une entrée par sens, ou un séparateur ?)
-- Articles devant les noms français : TODO(reuhreuh) (aujourd'hui pas d'article : `"voiture"`)
+- Plusieurs sens possibles : préciser sens entre parenthèses (synonime ou autre, mais un seul mot)
+- Pas d'article devant les noms français
 - Caractères turcs (ç, ğ, ı, İ, ö, ş, ü) à conserver tels quels, fichiers en UTF-8.
 - Chaque liste doit contenir au moins 5 traductions distinctes dans chaque langue, sinon le générateur boucle à l'infini.
 
@@ -156,7 +154,9 @@ Conventions :
 ```
 
 - Les 12 clés de `present` sont obligatoires dans les deux langues : `generateVerbQuestion` les tire au hasard.
-- Côté turc, « present » correspond au présent continu en `-iyor` (`oluyorum`). TODO(reuhreuh) : confirmer, et dire si d'autres temps (passé `-di`, futur `-ecek`, aoriste…) sont prévus. Ajouter un temps veut dire ajouter une clé à côté de `present` et l'intégrer dans `generateVerbQuestion.js`.
+- Côté turc, « present » correspond au présent continu en `-iyor` (`oluyorum`).
+- D'autres temps seront ajoutés
+- Ajouter un temps veut dire ajouter une clé à côté de `present` et l'intégrer dans `generateVerbQuestion.js`.
 - Le pronom est inclus dans la forme française (`"je suis"`), pas dans la forme turque.
 
 ### Générateurs
@@ -171,23 +171,21 @@ Conventions :
 - Style Bootstrap via `className` ; CSS custom minimal dans `src/index.css`.
 - Indentation 2 espaces. Pas de formatter configuré.
 - Garder les changements petits et ciblés : une PR = un sujet.
-- TODO(reuhreuh) : autres conventions (langue des commentaires et des messages de commit, etc.)
 
 ## Workflow Git
 
 - Branche principale : `master`.
-- Une branche par changement, préfixée selon le type : `bugfix/<sujet>` pour les corrections (ex. `bugfix/unselect-button`). TODO(reuhreuh) : préfixe pour les nouveautés (`feature/…` ?) et pour l'ajout de vocabulaire (`data/…` ?).
+- Une branche par changement, préfixée selon le type : `bugfix/<sujet>` pour les corrections (ex. `bugfix/unselect-button`),`feature/…` pour les nouvelles fonctionnaltés, et `data/…`  pour l'ajout de vocabulaire.
 - Ouvrir une Pull Request vers `master`, merge après relecture par reuhreuh.
-- Format des messages de commit : TODO(reuhreuh)
+- Format des messages de commit : court et décrivant le "quoi", plutôt que le "comment".
 - Claude ne commit, ne push et n'ouvre de PR qu'avec l'accord explicite de reuhreuh.
 
 ## Déploiement
 
 - Production : https://rr-world.net/fraturk (servi sous le sous-chemin `/fraturk`, d'où `base: "/fraturk"` dans `vite.config.js`). Ne pas changer `base` sans adapter l'hébergement.
 - `npm run deploy` publie `dist/` sur la branche `gh-pages` (paquet `gh-pages`).
-- Comment le site arrive sur rr-world.net : TODO(reuhreuh) (GitHub Pages avec domaine personnalisé ? copie manuelle de `dist/` sur un serveur ? CI ?)
-- Le champ `homepage` de `package.json` vaut `https//reuhreuh.github.io/fraturk/` (il manque `:`) et ne correspond pas à l'URL de production. TODO(reuhreuh) : à corriger ou supprimer.
-- Vérification après déploiement : TODO(reuhreuh)
+- Comment le site arrive sur rr-world.net : GitHub Pages avec domaine personnalisé
+- Vérification après déploiement : a définir plus tard. A minima https://rr-world.net/fraturk répond.
 
 ## Dette technique et bugs connus
 
@@ -206,10 +204,9 @@ Conventions :
 
 ## Évolutions envisagées
 
-TODO(reuhreuh) : lister les prochaines évolutions et leur priorité. Pistes possibles :
+Pistes possibles :
 
 - Choix du sens de traduction (FR→TR, TR→FR ou mélangé)
-- Meilleur score / historique sauvegardé (localStorage)
 - Nouvelles catégories (expressions, nombres, couleurs…) ou nouveaux temps verbaux
 - Mode révision des mots ratés
 - Prononciation (synthèse vocale)

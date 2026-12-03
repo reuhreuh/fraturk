@@ -1,7 +1,7 @@
 {
   "name": "fraturk",
   "version": "0.0.1",
-  "homepage": "https//reuhreuh.github.io/fraturk/",
+  "homepage": "https://reuhreuh.github.io/fraturk/",
   "private": true,
   "scripts": {
     "dev": "vite",
